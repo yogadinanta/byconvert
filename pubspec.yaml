@@ -1,0 +1,51 @@
+name: byconvert
+description: "A new Flutter project."
+publish_to: 'none'
+
+
+version: 1.0.0+1
+environment:
+  sdk: ^3.11.1
+
+dependencies:
+  # CURRENCY FORMATTER
+  currency_textfield: ^5.0.0+1
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  smooth_page_indicator: ^1.1.0
+  
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  flutter_native_splash: ^2.4.0
+  flutter_launcher_icons: ^0.14.4
+
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: true
+  image_path: "assets/icon/icon_app.png"
+  min_sdk_android: 21 
+ 
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
+    - assets/providers/
+    - assets/icon/
+
+# Konfigurasi Splash Screen diletakkan paling bawah (sejajar dengan flutter:)
+flutter_native_splash:
+  color: "#F48034"
+  image: assets/icon/splash.png
+  
+  android_12:
+    image: assets/icon/splash.png
+    color: "#F48034"
+    
+  android: true
+  ios: true
+  fullscreen: true
