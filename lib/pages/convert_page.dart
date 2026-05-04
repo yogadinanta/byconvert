@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import 'dbankdanewallet_page.dart';
+import 'rekening/dbankdanewallet_page.dart';
 import 'package:currency_textfield/currency_textfield.dart';
+import 'promo_list_page.dart';
 
 class ConvertPage extends StatefulWidget {
   const ConvertPage({super.key});
@@ -92,6 +93,14 @@ void _showRekeningBottomSheet(BuildContext context) {
 }
 
 class _ConvertPageState extends State<ConvertPage> {
+  String _formatRupiah(double value) {
+    // Mengubah ke int, lalu ke string, dan menambah titik setiap 3 digit
+    return value.toInt().toString().replaceAllMapped(
+      RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))'),
+      (Match m) => '${m[1]}.',
+    );
+  }
+
   final TextEditingController _phoneController = TextEditingController();
   final TextEditingController _amountController = TextEditingController();
   String detectedProvider = "Provider tidak dikenal";
@@ -103,13 +112,8 @@ class _ConvertPageState extends State<ConvertPage> {
     thousandSymbol: ".",
   );
 
-  // Fungsi untuk mengambil angka murni dari String "Rp 50.000"
   double _getCleanAmount() {
-    String text = _amountController.text;
-    if (text.isEmpty) return 0;
-    // Menghapus semua karakter kecuali angka
-    String clean = text.replaceAll(RegExp(r'[^0-9]'), '');
-    return double.tryParse(clean) ?? 0;
+    return _formatter.doubleValue;
   }
 
   void _detectProvider(String value) {
@@ -305,7 +309,15 @@ class _ConvertPageState extends State<ConvertPage> {
 
                   // --- PROMO / VOUCHER (Bisa diklik) ---
                   _buildClickableBox(
-                    onTap: () => print("Buka Halaman Voucher"),
+                    onTap: () {
+                      // Navigasi ke halaman PromoListPage
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const PromoListPage(),
+                        ),
+                      );
+                    },
                     child: Row(
                       children: [
                         const Icon(
@@ -469,7 +481,7 @@ class _ConvertPageState extends State<ConvertPage> {
                       ),
                     ),
                     Text(
-                      "Rp ${totalTerima.toInt()}",
+                      "Rp ${_formatRupiah(totalTerima)}",
                       style: const TextStyle(
                         fontSize: 22,
                         fontWeight: FontWeight.bold,

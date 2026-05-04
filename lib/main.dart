@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'pages/home_page.dart';
+// 1. Tambahkan import halaman login
+import 'pages/auth/login_page.dart'; 
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 
 void main() {
@@ -25,6 +26,7 @@ class _MyAppState extends State<MyApp> {
   }
 
   void initialization() async {
+    // Memberi waktu splash screen tampil selama 2 detik
     await Future.delayed(const Duration(seconds: 2));
     
     FlutterNativeSplash.remove();
@@ -32,9 +34,14 @@ class _MyAppState extends State<MyApp> {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: HomePage(),
+      title: 'ByConvert',
+      theme: ThemeData(
+        primarySwatch: Colors.orange,
+      ),
+      // 2. Ganti home menjadi LoginPage agar muncul pertama kali
+      home: const LoginPage(), 
     );
   }
 }

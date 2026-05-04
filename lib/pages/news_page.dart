@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'detail_news_page.dart';
 
 class NewsPage extends StatelessWidget {
   const NewsPage({super.key});
@@ -49,7 +50,6 @@ class NewsPage extends StatelessWidget {
   }
 }
 
-// Widget untuk Card Artikel
 class ArticleCard extends StatelessWidget {
   final String title;
   final String subtitle;
@@ -62,83 +62,96 @@ class ArticleCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        // Image dengan Stack Text Overlay
-        Container(
-          width: 140,
-          height: 100,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12),
-            image: const DecorationImage(
-              image: NetworkImage(
-                  'https://images.pexels.com/photos/7682342/pexels-photo-7682342.jpeg?auto=compress&cs=tinysrgb&w=600'),
-              fit: BoxFit.cover,
+    return InkWell(
+      onTap: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => DetailNewsPage(
+              title: title,
+              subtitle: subtitle,
             ),
           ),
-          child: Stack(
-            children: const [
-              Positioned(
-                bottom: 8,
-                right: 8,
-                child: Text(
-                  'BYCON⚡',
-                  style: TextStyle(
-                    color: Colors.white,
+        );
+      },
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Image Container
+          Container(
+            width: 140,
+            height: 100,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(12),
+              image: const DecorationImage(
+                image: NetworkImage(
+                    'https://images.pexels.com/photos/7682342/pexels-photo-7682342.jpeg?auto=compress&cs=tinysrgb&w=600'),
+                fit: BoxFit.cover,
+              ),
+            ),
+            child: Stack(
+              children: const [
+                Positioned(
+                  bottom: 8,
+                  right: 8,
+                  child: Text(
+                    'BYCON⚡',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                      fontSize: 10,
+                    ),
+                  ),
+                ),
+                Positioned(
+                  top: 8,
+                  left: 8,
+                  child: Text(
+                    'ARTIKEL\nTERBARU\nDARI KAMI',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w900,
+                      fontSize: 18,
+                      height: 1.1,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 16),
+          // Teks Artikel
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontSize: 15,
                     fontWeight: FontWeight.bold,
-                    fontSize: 10,
+                    color: Colors.black,
+                    height: 1.3,
                   ),
                 ),
-              ),
-              Positioned(
-                top: 8,
-                left: 8,
-                child: Text(
-                  'RTIKEL\nERBARU\nARI KAMI',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontWeight: FontWeight.w900,
-                    fontSize: 18,
-                    height: 1.1,
+                const SizedBox(height: 6),
+                Text(
+                  subtitle,
+                  maxLines: 3,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontSize: 12,
+                    color: Color(0xFF666666),
+                    height: 1.4,
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
-        ),
-        const SizedBox(width: 16),
-        // Teks Artikel
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                title,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.black,
-                  height: 1.3,
-                ),
-              ),
-              const SizedBox(height: 6),
-              Text(
-                subtitle,
-                maxLines: 3,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                  fontSize: 12,
-                  color: Color(0xFF666666),
-                  height: 1.4,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

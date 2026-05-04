@@ -55,53 +55,18 @@ class _OrdersPageState extends State<OrdersPage> with SingleTickerProviderStateM
           const Text(
             "Transaksi",
             style: TextStyle(
-              fontSize: 28, // Sedikit lebih besar agar lebih modern
+              fontSize: 28, 
               fontWeight: FontWeight.bold,
               letterSpacing: -0.5,
               color: Colors.black87,
             ),
           ),
-          _buildNotificationIcon(),
         ],
       ),
     );
   }
 
-  Widget _buildNotificationIcon() {
-    return Container(
-      padding: const EdgeInsets.all(10),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(14),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.06),
-            blurRadius: 15,
-            offset: const Offset(0, 4),
-          )
-        ],
-      ),
-      child: Stack(
-        clipBehavior: Clip.none,
-        children: [
-          const Icon(Icons.notifications_none_rounded, color: Colors.black87),
-          Positioned(
-            right: -2,
-            top: -2,
-            child: Container(
-              height: 10,
-              width: 10,
-              decoration: BoxDecoration(
-                color: Colors.redAccent,
-                shape: BoxShape.circle,
-                border: Border.all(color: Colors.white, width: 2),
-              ),
-            ),
-          )
-        ],
-      ),
-    );
-  }
+  
 
   Widget _buildTabSwitcher() {
     return Container(

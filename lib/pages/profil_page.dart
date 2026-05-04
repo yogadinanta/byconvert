@@ -1,9 +1,102 @@
 import 'package:flutter/material.dart';
-import 'dbankdanewallet_page.dart';
+import 'rekening/dbankdanewallet_page.dart';
 import 'faq_page.dart';
+import 'auth/login_page.dart';
+import 'syaratketentuan_page.dart';
+import 'kebijakanprivasi_page.dart';
 
 class ProfilPage extends StatelessWidget {
   const ProfilPage({super.key});
+
+  void _showLogoutDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return Dialog(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.all(20.0),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const SizedBox(height: 20),
+                const Text(
+                  "Apakah anda yakin ingin\nLog out?",
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.black,
+                  ),
+                ),
+                const SizedBox(height: 30),
+                Row(
+                  children: [
+                    // Tombol Iya, Logout (Outlined)
+                    Expanded(
+                      child: OutlinedButton(
+                        onPressed: () {
+                          // Tutup dialog dan pindah ke Login
+                          Navigator.pushAndRemoveUntil(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const LoginPage(),
+                            ),
+                            (route) => false,
+                          );
+                        },
+                        style: OutlinedButton.styleFrom(
+                          side: const BorderSide(color: Color(0xFFFF8C42)),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          padding: const EdgeInsets.symmetric(vertical: 12),
+                        ),
+                        child: const Text(
+                          "Iya, Logout",
+                          style: TextStyle(
+                            color: Color(0xFFFF8C42),
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    // Tombol Tidak, Kembali (Filled)
+                    Expanded(
+                      child: ElevatedButton(
+                        onPressed: () {
+                          Navigator.pop(context); // Tutup dialog
+                        },
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: const Color(0xFFFF8C42),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          padding: const EdgeInsets.symmetric(vertical: 12),
+                          elevation: 0,
+                        ),
+                        child: const Text(
+                          "Tidak, Kembali",
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 10),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -105,17 +198,29 @@ class ProfilPage extends StatelessWidget {
           _buildMenuItem(
             icon: Icons.description_outlined,
             title: 'Syarat & Ketentuan',
-            onTap: () {},
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const SyaratKetentuanPage()),
+              );
+            },
           ),
           _buildMenuItem(
             icon: Icons.privacy_tip_outlined,
             title: 'Kebijakan Privasi',
-            onTap: () {},
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const KebijakanPrivasiPage()),
+              );
+            },
           ),
           _buildMenuItem(
             icon: Icons.logout_rounded,
             title: 'Logout',
-            onTap: () {},
+            onTap: () {
+              _showLogoutDialog(context); // Panggil dialog konfirmasi
+            },
           ),
         ],
       ),

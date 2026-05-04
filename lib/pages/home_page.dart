@@ -6,6 +6,8 @@ import 'orders_page.dart';
 import 'convert_page.dart';
 import 'news_page.dart';
 import 'profil_page.dart';
+import 'notifikasi_page.dart';
+
 
 // 🔥 IMPORT WIDGET
 import '../widgets/banner_widget.dart';
@@ -297,7 +299,14 @@ class _HomePageState extends State<HomePage> {
             ),
           ),
           IconButton(
-            onPressed: () {},
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const NotifikasiPage(),
+                ),
+              );
+            },
             icon: Stack(
               children: [
                 const Icon(Icons.notifications_none_rounded, size: 28, color: Colors.black87),
