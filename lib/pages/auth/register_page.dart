@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/gestures.dart'; // Penting untuk TapGestureRecognizer
-import 'login_page.dart'; // Import halaman login untuk navigasi
+import 'package:flutter/gestures.dart';
+import 'dart:convert';
+import 'package:http/http.dart' as http;
+
+import 'login_page.dart';
 
 class RegisterPage extends StatefulWidget {
   const RegisterPage({super.key});
@@ -10,47 +13,116 @@ class RegisterPage extends StatefulWidget {
 }
 
 class _RegisterPageState extends State<RegisterPage> {
-  // State untuk mengatur sembunyi/tampil password
+
   bool _isPasswordVisible = false;
+
+  // CONTROLLER
+  final usernameController = TextEditingController();
+  final emailController = TextEditingController();
+  final passwordController = TextEditingController();
+
+  // REGISTER FUNCTION
+  Future<void> register() async {
+
+    try {
+
+      var response = await http.post(
+        Uri.parse("http://10.20.2.28/api_byconvert/register.php"),
+        body: {
+          "name": usernameController.text,
+          "email": emailController.text,
+          "password": passwordController.text,
+        },
+      );
+
+      var data = jsonDecode(response.body);
+
+      if (data['success'] == true) {
+
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text("Register berhasil"),
+          ),
+        );
+
+        // pindah ke login
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(
+            builder: (context) => const LoginPage(),
+          ),
+        );
+
+      } else {
+
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(data['message']),
+          ),
+        );
+      }
+
+    } catch (e) {
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text("Error: $e"),
+        ),
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
+
     return Scaffold(
-      backgroundColor: const Color(0xFFF28B31), // Warna oranye utama
+      backgroundColor: const Color(0xFFF28B31),
+
       body: Stack(
         children: [
-          // 1. Bagian Logo (Top)
+
+          // LOGO
           Positioned(
             top: 60,
             left: 0,
             right: 0,
             child: Center(
               child: Image.asset(
-                'assets/icon/splash.png', // Pastikan logo ada di folder assets
+                'assets/icon/splash.png',
                 height: 120,
               ),
             ),
           ),
-          
-          // 2. Kontainer Putih (Form)
+
+          // FORM
           Align(
             alignment: Alignment.bottomCenter,
+
             child: Container(
-              // Mengambil 75% tinggi layar
               height: MediaQuery.of(context).size.height * 0.75,
               width: double.infinity,
+
               decoration: const BoxDecoration(
                 color: Colors.white,
+
                 borderRadius: BorderRadius.only(
                   topLeft: Radius.circular(40),
                   topRight: Radius.circular(40),
                 ),
               ),
+
               child: SingleChildScrollView(
-                padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 40),
+
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 30,
+                  vertical: 40,
+                ),
+
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
+
                   children: [
+
                     const Center(
                       child: Text(
                         "Selamat Datang!",
@@ -61,50 +133,65 @@ class _RegisterPageState extends State<RegisterPage> {
                         ),
                       ),
                     ),
+
                     const SizedBox(height: 40),
-                    
-                    // Input Username
+
+                    // USERNAME
                     _buildLabel("Username"),
+
                     _buildTextField(
                       hint: "User1234",
                       icon: Icons.person_outline,
+                      controller: usernameController,
                     ),
+
                     const SizedBox(height: 20),
-                    
-                    // Input Email
+
+                    // EMAIL
                     _buildLabel("Email Akun"),
+
                     _buildTextField(
                       hint: "Gmail",
                       icon: Icons.email_outlined,
+                      controller: emailController,
                     ),
+
                     const SizedBox(height: 20),
-                    
-                    // Input Password
+
+                    // PASSWORD
                     _buildLabel("Password"),
+
                     _buildTextField(
                       hint: "*****",
-                      icon: Icons.visibility_off_outlined,
+                      icon: Icons.lock_outline,
                       isPassword: true,
+                      controller: passwordController,
                     ),
+
                     const SizedBox(height: 40),
-                    
-                    // Tombol Sign Up
+
+                    // BUTTON REGISTER
                     SizedBox(
                       width: double.infinity,
                       height: 55,
+
                       child: ElevatedButton(
-                        onPressed: () {
-                          // Tambahkan logika pendaftaran di sini
-                        },
+
+                        onPressed: register,
+
                         style: ElevatedButton.styleFrom(
                           backgroundColor: const Color(0xFFF28B31),
+
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(12),
                           ),
+
                           elevation: 0,
                         ),
+
                         child: const Text(
                           "SIGN UP",
+
                           style: TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.bold,
@@ -113,29 +200,35 @@ class _RegisterPageState extends State<RegisterPage> {
                         ),
                       ),
                     ),
-                    
+
                     const SizedBox(height: 20),
-                    
-                    // Link ke Halaman Login
+
+                    // LINK LOGIN
                     Center(
                       child: RichText(
                         text: TextSpan(
                           text: "Sudah punya akun? ",
-                          style: const TextStyle(color: Colors.black54, fontSize: 14),
+                          style: const TextStyle(
+                            color: Colors.black54,
+                            fontSize: 14,
+                          ),
+
                           children: [
+
                             TextSpan(
                               text: "Login",
                               style: const TextStyle(
                                 color: Color(0xFF4A90E2),
                                 fontWeight: FontWeight.bold,
                               ),
-                              // Navigasi saat teks "Login" diklik
+
                               recognizer: TapGestureRecognizer()
                                 ..onTap = () {
                                   Navigator.pushReplacement(
                                     context,
                                     MaterialPageRoute(
-                                      builder: (context) => const LoginPage(),
+                                      builder: (context) =>
+                                          const LoginPage(),
                                     ),
                                   );
                                 },
@@ -154,7 +247,7 @@ class _RegisterPageState extends State<RegisterPage> {
     );
   }
 
-  // Widget Helper: Membuat Judul Input (Label)
+  // LABEL
   Widget _buildLabel(String label) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
@@ -169,42 +262,58 @@ class _RegisterPageState extends State<RegisterPage> {
     );
   }
 
-  // Widget Helper: Membuat Kolom Input (TextField)
+  // TEXTFIELD
   Widget _buildTextField({
     required String hint,
     required IconData icon,
     bool isPassword = false,
+    TextEditingController? controller,
   }) {
+
     return TextField(
+
+      controller: controller,
+
       obscureText: isPassword && !_isPasswordVisible,
+
       decoration: InputDecoration(
+
         hintText: hint,
         hintStyle: const TextStyle(color: Colors.black26),
-        prefixIcon: Icon(icon, color: Colors.black45),
-        // Ikon mata untuk field password
-        suffixIcon: isPassword 
-          ? IconButton(
-              icon: Icon(
-                _isPasswordVisible ? Icons.visibility : Icons.visibility_off,
-                color: Colors.black45,
-              ),
-              onPressed: () {
-                setState(() {
-                  _isPasswordVisible = !_isPasswordVisible;
-                });
-              },
-            )
-          : null,
-        contentPadding: const EdgeInsets.symmetric(vertical: 15),
-        // Border saat diam
+
+        prefixIcon: Icon(
+          icon,
+          color: Colors.black45,
+        ),
+
+        suffixIcon: isPassword
+            ? IconButton(
+                icon: Icon(
+                  _isPasswordVisible
+                      ? Icons.visibility
+                      : Icons.visibility_off,
+                  color: Colors.black45,
+                ),
+
+                onPressed: () {
+                  setState(() {
+                    _isPasswordVisible = !_isPasswordVisible;
+                  });
+                },
+              )
+            : null,
+
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: Colors.black87),
+          borderSide: const BorderSide(color: Colors.black12),
         ),
-        // Border saat diklik
+
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: Color(0xFFF28B31), width: 2),
+          borderSide: const BorderSide(
+            color: Color(0xFFF28B31),
+            width: 2,
+          ),
         ),
       ),
     );

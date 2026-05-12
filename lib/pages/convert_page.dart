@@ -19,7 +19,7 @@ void _showRekeningBottomSheet(BuildContext context) {
       return Container(
         margin: EdgeInsets.only(
           top: MediaQuery.of(context).size.height * 0.1,
-        ), // Jarak 10% dari atas layar
+        ), 
         decoration: const BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.only(
@@ -430,7 +430,6 @@ class _ConvertPageState extends State<ConvertPage> {
     );
   }
 
-  // Bagian bawah (Total uang & Tombol)
   Widget _buildBottomSummary() {
     double inputVal = _getCleanAmount();
     double totalTerima = inputVal * currentRate;
