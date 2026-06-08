@@ -27,7 +27,7 @@ class _RegisterPageState extends State<RegisterPage> {
     try {
 
       var response = await http.post(
-        Uri.parse("http://10.20.2.28/api_byconvert/register.php"),
+        Uri.parse("http://172.26.211.183/api_byconvert/register.php"),
         body: {
           "name": usernameController.text,
           "email": emailController.text,
